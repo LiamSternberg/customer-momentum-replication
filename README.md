@@ -16,23 +16,59 @@ is still there.
 
 ## Result
 
-The evidence points the same way as the paper, but only part of it is
-statistically significant.
+The evidence points the same way as the paper, but how strong it looks depends
+on the test and on how the standard errors are computed.
 
-| Test | Estimate | t-statistic | Significant at 5%? |
+The paper's 1.55% a month is an *abnormal* return: what is left after adjusting
+for standard risk factors. The like-for-like number here is therefore the
+factor-adjusted alpha, not the raw return.
+
+| Test | Estimate | t, classical | t, Newey-West |
 |---|---|---|---|
-| Student's t-test on the High−Low quintile return (primary test) | 0.92% per month, 137 months | 1.50 (p = 0.137) | No |
-| Four-factor alpha of the same portfolio | 1.20% per month | 1.99 | Borderline |
-| Fama-MacBeth coefficient on last month's customer return | 0.091 | 2.16 | Yes |
-| Pooled regression, month fixed effects, clustered by month | 0.091 | 3.18 | Yes |
+| High−Low quintile portfolio, raw return | 0.91% per month | 1.49 (p = 0.139) | 1.80 |
+| High−Low, four-factor alpha (compare with the paper's 1.55%) | 1.19% per month | 1.89 | 2.51 |
+| Fama-MacBeth coefficient on last month's customer return | 0.092 | 2.19 | 2.20 |
+| Pooled regression, month fixed effects | 0.091 | 3.18 (clustered by month) | n/a |
 
-- A supplier's return is positively and significantly predicted by its
-  customers' return the month before (the two regression tests).
-- The long-short portfolio, which is the paper's headline test, earns a positive
-  0.92% a month but cannot be distinguished from zero in this sample.
-- The primary test was fixed before the data was examined. Some alternative
-  specifications do clear t = 2, but choosing among them after the fact would
-  not be a test, so they are reported in the script output as context only.
+137 months, August 2013 to February 2026, equal-weighted. Newey-West standard
+errors (4 lags) allow for returns being correlated across months.
+
+- **Portfolio test.** The abnormal return is 1.19% a month against the paper's
+  1.55%. It is not significant with classical standard errors (t = 1.89) and is
+  significant with Newey-West errors (t = 2.51). The raw return is not
+  significant either way. A result that changes with the choice of standard
+  error should be read as suggestive, not settled.
+- **Regression tests.** A supplier's return is positively and significantly
+  predicted by its customers' return the month before, under both kinds of
+  standard error.
+- **Holdout months.** The portfolio specification (quintiles, $5 price floor, at
+  least 15 suppliers a month) was chosen while working with links from 2005–2019
+  filings. The git history does not record that, so it cannot be shown to be
+  pre-registered. The 69 months from April 2020 on were added afterwards and are
+  the only part not seen when the specification was chosen: there the raw
+  High−Low is 1.35% a month (t = 1.61), against 0.46% (t = 0.52) before.
+- **Other specifications.** Terciles, a longer sample and dropping the price
+  floor are printed by the script. Some clear t = 2; they are context, not
+  additional tests.
+
+## Checks on the data
+
+- **Customer matching.** Every supplier–customer pair used in the test (177
+  pairs, 498 link rows) was checked by reading the filing sentence it came from.
+  173 pairs were correct. Two were matched to the wrong company (1.1% of pairs,
+  0.4% of rows) and two named the end customer of a contract manufacturer and
+  not the actual buyer (1.1% of pairs, 1.2% of rows). All four were removed
+  before the results above were produced. The audit is in
+  `data/results/customer_match_audit.csv`, and the sentences are in
+  `data/results/links_used.csv`. Generic names (Target, Apple, Southern) were
+  all the intended company.
+- **Security type.** A customer match is refused unless the security is an
+  ordinary share or an ADR, so a fund or ETF sharing a ticker cannot be used.
+  None were refused in this run.
+- **Data-error cut.** Yahoo occasionally reports a price in the wrong units,
+  which appears as a monthly return of thousands of percent. Returns above
+  +500% are dropped: 13 of 82,380. None of them falls in the tested sample, so
+  the result is identical with a +200% cut and with no cut at all.
 
 ## Limitations
 
@@ -44,11 +80,12 @@ than a CRSP-based replication would be.
   acquired (Whole Foods, the old Raytheon) are missing.
 - **Equal-weighted only.** There are no free historical share counts, so the
   paper's value-weighted portfolios cannot be built.
-- **Small cross-section.** About 21 suppliers a month, against several hundred
+- **Small cross-section.** 96 suppliers in total and about 21 a month, against several hundred
   in the paper.
 - **Scraped links.** Customer names come from a regular-expression pass over
   10-K text, not the Compustat segment files, and were matched to tickers by
-  hand. About half of the 2,260 links name a listed customer.
+  hand. About half of the 2,260 links name a listed customer, and 490 have
+  both sides matched to a firm with price data.
 - **Foreign customers** enter with local-currency returns.
 
 `verify.py` also contains a CRSP route (delisting returns, market caps,
@@ -92,6 +129,8 @@ python main.py
 | `data/results/portfolio_returns.csv` | Monthly quintile and High−Low returns |
 | `data/results/panel.csv` | Supplier-month panel behind the regressions |
 | `data/results/customer_matches.csv` | Which listed firm each customer name was matched to |
+| `data/results/links_used.csv` | The link rows used in the test, with the filing sentence |
+| `data/results/customer_match_audit.csv` | Verdict on each supplier–customer pair |
 
 ## Reference
 

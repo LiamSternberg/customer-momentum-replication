@@ -6,254 +6,252 @@ Home Depot,HD,"The Home Depot, Inc.",35
 Target Corporation,TGT,Target Corporation,29
 Target,TGT,Target Corporation,28
 GM,GM,General Motors Company,22
-"McLane Company, Inc.",BRK-B,Berkshire Hathaway Inc.,20
-"PepsiCo, Inc.",PEP,"PepsiCo, Inc.",20
 Amazon,AMZN,"Amazon.com, Inc.",20
+"PepsiCo, Inc.",PEP,"PepsiCo, Inc.",20
+"McLane Company, Inc.",BRK-B,Berkshire Hathaway Inc.,20
 Boeing,BA,The Boeing Company,19
 Boeing Company,BA,The Boeing Company,17
 Ford,F,Ford Motor Company,16
 Club,WMT,Walmart Inc.,14
 SKF,SKF-B.ST,AB SKF (publ),13
-Walmart Inc.,WMT,Walmart Inc.,12
 Comcast,CMCSA,Comcast Corporation,12
-Lowe's,LOW,"Lowe's Companies, Inc.",11
-Dell,DELL,Dell Technologies Inc.,11
+Walmart Inc.,WMT,Walmart Inc.,12
 "Home Depot, Inc.",HD,"The Home Depot, Inc.",11
 Macy's,M,"Macy's, Inc.",11
+Lowe's,LOW,"Lowe's Companies, Inc.",11
 Lockheed Martin,LMT,Lockheed Martin Corporation,10
 Apple,AAPL,Apple Inc.,9
 McLane,BRK-B,Berkshire Hathaway Inc.,9
-Hewlett-Packard,HPQ,HP Inc.,8
 Wal-Mart Stores Inc.,WMT,Walmart Inc.,8
-Sam's Club,WMT,Walmart Inc.,7
-BMW,BMW.DE,Bayerische Motoren Werke Aktiengesellschaft,7
-Caterpillar,CAT,Caterpillar Inc.,7
+Hewlett-Packard,HPQ,HP Inc.,8
 Novartis,NVS,Novartis AG,7
-Verizon,VZ,Verizon Communications Inc.,7
 Mart,WMT,Walmart Inc.,7
+BMW,BMW.DE,Bayerische Motoren Werke Aktiengesellschaft,7
 Costco Wholesale Corporation,COST,Costco Wholesale Corporation,7
+Caterpillar,CAT,Caterpillar Inc.,7
+Verizon,VZ,Verizon Communications Inc.,7
+Sam's Club,WMT,Walmart Inc.,7
 FCA,STLA,Stellantis N.V.,6
-Samsung Display,005930.KS,"Samsung Electronics Co., Ltd.",6
+Dell,DELL,Dell Technologies Inc.,6
 Callaway Golf,MODG,,6
+Samsung Display,005930.KS,"Samsung Electronics Co., Ltd.",6
 Motorola,MSI,"Motorola Solutions, Inc.",6
-Acushnet Company,GOLF,Acushnet Holdings Corp.,6
 McKesson,MCK,McKesson Corporation,6
-Behr Process Corporation,MAS,Masco Corporation,5
-LG Display,LPL,"LG Display Co., Ltd.",5
-Best Buy,BBY,"Best Buy Co., Inc.",5
-Avnet,AVT,"Avnet, Inc.",5
-Volvo,VOLV-B.ST,AB Volvo (publ),5
-Sherwin-Williams Company,SHW,The Sherwin-Williams Company,5
+Acushnet Company,GOLF,Acushnet Holdings Corp.,6
 General Electric,GE,GE Aerospace,5
-La-Z-Boy Incorporated,LZB,La-Z-Boy Incorporated,5
+LG Display,LPL,"LG Display Co., Ltd.",5
 Konami Corporation,9766.T,Konami Group Corporation,5
+Sherwin-Williams Company,SHW,The Sherwin-Williams Company,5
+Avnet,AVT,"Avnet, Inc.",5
+Best Buy,BBY,"Best Buy Co., Inc.",5
+Behr Process Corporation,MAS,Masco Corporation,5
+L3Harris,LHX,"L3Harris Technologies, Inc.",5
+La-Z-Boy Incorporated,LZB,La-Z-Boy Incorporated,5
 Ipsen,IPN.PA,Ipsen S.A.,5
 Honeywell,HON,Honeywell International Inc.,5
-L3Harris,LHX,"L3Harris Technologies, Inc.",5
-Texas Instruments,TXN,Texas Instruments Incorporated,4
-Raytheon Technologies Corporation,RTX,RTX Corporation,4
-Cardinal Health,CAH,"Cardinal Health, Inc.",4
-Stellantis,STLA,Stellantis N.V.,4
-AmerisourceBergen Corporation,COR,"Cencora, Inc.",4
-Kroger Company,KR,The Kroger Co.,4
 Gulfstream,GD,General Dynamics Corporation,4
-"Honeywell International, Inc.",HON,Honeywell International Inc.,4
-Kodak,KODK,Eastman Kodak Company,4
 Eastman Kodak Company,KODK,Eastman Kodak Company,4
+Kodak,KODK,Eastman Kodak Company,4
+PepsiCo,PEP,"PepsiCo, Inc.",4
 General Electric Company,GE,GE Aerospace,4
-Northrop Grumman,NOC,Northrop Grumman Corporation,4
-Pool Corporation,POOL,Pool Corporation,4
-BAE Systems,BA.L,BAE Systems plc,4
+Microsoft,MSFT,Microsoft Corporation,4
 CRBL,CBRL,"Cracker Barrel Old Country Store, Inc.",4
 Capital One,COF,Capital One Financial Corporation,4
-Siemens,SIE.DE,Siemens Aktiengesellschaft,4
-McKesson Corporation,MCK,McKesson Corporation,4
+Cardinal Health,CAH,"Cardinal Health, Inc.",4
 "ConAgra Foods, Inc.",CAG,"Conagra Brands, Inc.",4
-Lam Research,LRCX,Lam Research Corporation,4
-PepsiCo,PEP,"PepsiCo, Inc.",4
 Costco,COST,Costco Wholesale Corporation,4
-Microsoft,MSFT,Microsoft Corporation,4
-Northrop Grumman Corporation,NOC,Northrop Grumman Corporation,3
-China Telecom,0728.HK,China Telecom Corporation Limited,3
-Samsung Display Corporation,005930.KS,"Samsung Electronics Co., Ltd.",3
-Sanofi,SNY,Sanofi,3
-BASF Corporation,BAS.DE,BASF SE,3
-STMicroelectronics,STM,STMicroelectronics N.V.,3
-Cisco Systems,CSCO,"Cisco Systems, Inc.",3
-RTX Corporation,RTX,RTX Corporation,3
-Cingular Wireless,T,AT&T Inc.,3
-Cracker Barrel,CBRL,"Cracker Barrel Old Country Store, Inc.",3
-NAPA,GPC,Genuine Parts Company,3
+"Honeywell International, Inc.",HON,Honeywell International Inc.,4
+AmerisourceBergen Corporation,COR,"Cencora, Inc.",4
+BAE Systems,BA.L,BAE Systems plc,4
+McKesson Corporation,MCK,McKesson Corporation,4
+Lam Research,LRCX,Lam Research Corporation,4
+Northrop Grumman,NOC,Northrop Grumman Corporation,4
+Kroger Company,KR,The Kroger Co.,4
+Stellantis,STLA,Stellantis N.V.,4
+Siemens,SIE.DE,Siemens Aktiengesellschaft,4
+Pool Corporation,POOL,Pool Corporation,4
+Raytheon Technologies Corporation,RTX,RTX Corporation,4
+Texas Instruments,TXN,Texas Instruments Incorporated,4
+Henry Schein,HSIC,"Henry Schein, Inc.",3
+Intel,INTC,Intel Corporation,3
+Dollar General,DG,Dollar General Corporation,3
 DaimlerChrysler,MBG.DE,Mercedes-Benz Group AG,3
+Cracker Barrel,CBRL,"Cracker Barrel Old Country Store, Inc.",3
+Cisco Systems,CSCO,"Cisco Systems, Inc.",3
+Cingular Wireless,T,AT&T Inc.,3
+Northrop Grumman Corporation,NOC,Northrop Grumman Corporation,3
+RTX Corporation,RTX,RTX Corporation,3
+Samsung Display Corporation,005930.KS,"Samsung Electronics Co., Ltd.",3
+STMicroelectronics,STM,STMicroelectronics N.V.,3
+Verizon Wireless,VZ,Verizon Communications Inc.,3
+Whirlpool Corporation,WHR,Whirlpool Corporation,3
+TJX Companies,TJX,"The TJX Companies, Inc.",3
+Sanofi,SNY,Sanofi,3
+Medtronic,MDT,Medtronic plc,3
+NAPA,GPC,Genuine Parts Company,3
+International Paper,IP,International Paper Company,3
+Federated,M,"Macy's, Inc.",3
+Gamble Company,PG,The Procter & Gamble Company,3
 Gamble,PG,The Procter & Gamble Company,3
 Frito-Lay,PEP,"PepsiCo, Inc.",3
 "Johnson Controls, Inc.",JCI,Johnson Controls International plc,3
-Dollar General,DG,Dollar General Corporation,3
-Federated,M,"Macy's, Inc.",3
-Medtronic,MDT,Medtronic plc,3
-Intel,INTC,Intel Corporation,3
-Gamble Company,PG,The Procter & Gamble Company,3
-Henry Schein,HSIC,"Henry Schein, Inc.",3
-International Paper,IP,International Paper Company,3
-Hewlett-Packard Company,HPQ,HP Inc.,3
 Airbus S.A.S.,AIR.PA,Airbus SE,3
-Whirlpool Corporation,WHR,Whirlpool Corporation,3
-TJX Companies,TJX,"The TJX Companies, Inc.",3
 Apple Inc.,AAPL,Apple Inc.,3
-Verizon Wireless,VZ,Verizon Communications Inc.,3
-ASE,ASX,"ASE Technology Holding Co., Ltd.",2
-Timken Co.,TKR,The Timken Company,2
-"Target, Inc.",TGT,Target Corporation,2
-Applied Materials,AMAT,"Applied Materials, Inc.",2
-"Apple, Inc.",AAPL,Apple Inc.,2
-Alstom,ALO.PA,Alstom SA,2
-Arrow Electronics,ARW,"Arrow Electronics, Inc.",2
-Harley Davidson,HOG,"Harley-Davidson, Inc.",2
-"Schneider National, Inc.",SNDR,"Schneider National, Inc.",2
-"Pfizer, Inc.",PFE,Pfizer Inc.,2
-Northrop Grumman Corp.,NOC,Northrop Grumman Corporation,2
-Nokia,NOK,Nokia Oyj,2
-Disney,DIS,The Walt Disney Company,2
-ExxonMobil,XOM,ExxonMobil Holdings Corporation,2
-GE,GE,GE Aerospace,2
+China Telecom,0728.HK,China Telecom Corporation Limited,3
+BASF Corporation,BAS.DE,BASF SE,3
+Hewlett-Packard Company,HPQ,HP Inc.,3
 GlaxoSmithKline plc,GSK,GSK plc,2
-Kohl's,KSS,Kohl's Corporation,2
-KFC,YUM,"Yum! Brands, Inc.",2
-IBM,IBM,International Business Machines Corporation,2
-Korea Aerospace Industries,047810.KS,"Korea Aerospace Industries, Ltd.",2
+Alstom,ALO.PA,Alstom SA,2
+AT&T,T,AT&T Inc.,2
+GE,GE,GE Aerospace,2
+Graphic Packaging,GPK,Graphic Packaging Holding Company,2
 Intel Corporation,INTC,Intel Corporation,2
-IFF,IFF,International Flavors & Fragrances Inc.,2
-La-Z-Boy Inc.,LZB,La-Z-Boy Incorporated,2
+Harley Davidson,HOG,"Harley-Davidson, Inc.",2
 International Flavor,IFF,International Flavors & Fragrances Inc.,2
+ExxonMobil,XOM,ExxonMobil Holdings Corporation,2
+Disney,DIS,The Walt Disney Company,2
+Arrow Electronics,ARW,"Arrow Electronics, Inc.",2
 Ipsen Pharma SAS,IPN.PA,Ipsen S.A.,2
 Inventec,2356.TW,Inventec Corporation,2
 Itochu Corporation,8001.T,ITOCHU Corporation,2
-Graphic Packaging,GPK,Graphic Packaging Holding Company,2
+IFF,IFF,International Flavors & Fragrances Inc.,2
 CenturyLink,LUMN,"Lumen Technologies, Inc.",2
-Symantec Corporation,GEN,Gen Digital Inc.,2
-Samsung Electronics,005930.KS,"Samsung Electronics Co., Ltd.",2
-AT&T Inc.,T,AT&T Inc.,2
-Volkswagen,VOW3.DE,Volkswagen AG,2
-AT&T,T,AT&T Inc.,2
-Bayer,BAYN.DE,Bayer Aktiengesellschaft,2
-CDW Corporation,CDW,CDW Corporation,2
-Western Digital,WDC,Western Digital Corporation,2
-DaVita,DVA,DaVita Inc.,2
-CVS Health Corporation,CVS,CVS Health Corporation,2
-Cummins,CMI,Cummins Inc.,2
-ConMed Linvatec,CNMD,CONMED Corporation,2
-Comcast Corporation,CMCSA,Comcast Corporation,2
-Couche-Tard,ATD.TO,Alimentation Couche-Tard Inc.,2
-P&G. P&G,PG,The Procter & Gamble Company,2
-Samsung,005930.KS,"Samsung Electronics Co., Ltd.",2
-ST Microelectronics,STM,STMicroelectronics N.V.,2
 China Mobile,0941.HK,China Mobile Limited,2
 China Unicom,0762.HK,China Unicom (Hong Kong) Limited,2
+CVS Health Corporation,CVS,CVS Health Corporation,2
+ConMed Linvatec,CNMD,CONMED Corporation,2
+Couche-Tard,ATD.TO,Alimentation Couche-Tard Inc.,2
+Cummins,CMI,Cummins Inc.,2
+Comcast Corporation,CMCSA,Comcast Corporation,2
+Bayer,BAYN.DE,Bayer Aktiengesellschaft,2
+CDW Corporation,CDW,CDW Corporation,2
+AT&T Inc.,T,AT&T Inc.,2
+ASE,ASX,"ASE Technology Holding Co., Ltd.",2
+Western Digital,WDC,Western Digital Corporation,2
+Samsung,005930.KS,"Samsung Electronics Co., Ltd.",2
+"Schneider National, Inc.",SNDR,"Schneider National, Inc.",2
+Samsung Electronics,005930.KS,"Samsung Electronics Co., Ltd.",2
+Volkswagen,VOW3.DE,Volkswagen AG,2
+Timken Co.,TKR,The Timken Company,2
+"Target, Inc.",TGT,Target Corporation,2
+Symantec Corporation,GEN,Gen Digital Inc.,2
+Nokia,NOK,Nokia Oyj,2
+La-Z-Boy Inc.,LZB,La-Z-Boy Incorporated,2
+Northrop Grumman Corp.,NOC,Northrop Grumman Corporation,2
+"Pfizer, Inc.",PFE,Pfizer Inc.,2
+P&G. P&G,PG,The Procter & Gamble Company,2
 BAE Systems Australia,BA.L,BAE Systems plc,2
-"United Natural Foods, Inc.",UNFI,"United Natural Foods, Inc.",1
-Verizon Communications Inc.,VZ,Verizon Communications Inc.,1
-VW,VOW3.DE,Volkswagen AG,1
-"Verizon Communications, Inc.",VZ,Verizon Communications Inc.,1
-Ameresco,AMRC,"Ameresco, Inc.",1
-AutoZone,AZO,"AutoZone, Inc.",1
-United Technologies,RTX,RTX Corporation,1
-UNFI,UNFI,"United Natural Foods, Inc.",1
-"Teva Pharmaceutical Industries, Inc.",TEVA,Teva Pharmaceutical Industries Limited,1
-T-Mobile,TMUS,"T-Mobile US, Inc.",1
-Autoliv,ALV,"Autoliv, Inc.",1
-HGST,WDC,Western Digital Corporation,1
-HP,HPQ,HP Inc.,1
-"Henry Schein, Inc",HSIC,"Henry Schein, Inc.",1
-Henry Schein.,HSIC,"Henry Schein, Inc.",1
-"Home Depot Waterworks Supply, Inc.",HD,"The Home Depot, Inc.",1
-Hewlett Packard,HPQ,HP Inc.,1
-Hon Hai,2317.TW,"Hon Hai Precision Industry Co., Ltd.",1
-Alcoa Inc.,HWM,Howmet Aerospace Inc.,1
-AstraZeneca,AZN,AstraZeneca PLC,1
-Lenovo,0992.HK,Lenovo Group Limited,1
-"Lamb Weston Holdings, Inc.",LW,"Lamb Weston Holdings, Inc.",1
-GameStop,GME,GameStop Corp.,1
-GlaxoSmithKline,GSK,GSK plc,1
-Limited Brands,BBWI,"Bath & Body Works, Inc.",1
-Ford Motor Company,F,Ford Motor Company,1
-McKesson Medical Surgical,MCK,McKesson Corporation,1
-GE Transportation,GE,GE Aerospace,1
-GSK,GSK,GSK plc,1
-GSK. GSK,GSK,GSK plc,1
-Infineon Technologies AG,IFX.DE,Infineon Technologies AG,1
-Kroger,KR,The Kroger Co.,1
+Applied Materials,AMAT,"Applied Materials, Inc.",2
+"Apple, Inc.",AAPL,Apple Inc.,2
+DaVita,DVA,DaVita Inc.,2
+ST Microelectronics,STM,STMicroelectronics N.V.,2
+Kohl's,KSS,Kohl's Corporation,2
+KFC,YUM,"Yum! Brands, Inc.",2
+Korea Aerospace Industries,047810.KS,"Korea Aerospace Industries, Ltd.",2
+IBM,IBM,International Business Machines Corporation,1
 IBM Corporation,IBM,International Business Machines Corporation,1
-Konami,9766.T,Konami Group Corporation,1
-Kongsberg,KOG.OL,Kongsberg Gruppen ASA,1
-"DaVita, Inc.",DVA,DaVita Inc.,1
-KLA Tencor Corporation,KLAC,KLA Corporation,1
-Gamestop,GME,GameStop Corp.,1
-Intuitive Surgical SARL,ISRG,"Intuitive Surgical, Inc.",1
-Kimberly-Clark,KMB,Kimberly-Clark Corporation,1
-KPN Telecom B.V.,KPN.AS,Koninklijke KPN N.V.,1
+Infineon Technologies AG,IFX.DE,Infineon Technologies AG,1
+Hewlett Packard,HPQ,HP Inc.,1
+HGST,WDC,Western Digital Corporation,1
 Google,GOOGL,Alphabet Inc.,1
-"J.B. Hunt Transportation Services, Inc.",JBHT,"J.B. Hunt Transport Services, Inc.",1
-PepsiCo Inc.,PEP,"PepsiCo, Inc.",1
-Perrigo,PRGO,Perrigo Company plc,1
-Philips Medical Systems,PHG,Koninklijke Philips N.V.,1
-Medtronic Xomed,MDT,Medtronic plc,1
-Micron Technology Inc.,MU,"Micron Technology, Inc.",1
-"Medtronic, Inc.",MDT,Medtronic plc,1
-"Micron Technology, Inc.",MU,"Micron Technology, Inc.",1
-Microsoft Corporation,MSFT,Microsoft Corporation,1
-Daimler Chrysler,MBG.DE,Mercedes-Benz Group AG,1
-"Motion Industries, Inc.",GPC,Genuine Parts Company,1
-Motorola Inc.,MSI,"Motorola Solutions, Inc.",1
-NetApp,NTAP,"NetApp, Inc.",1
-Daikin Industries Ltd.,6367.T,"Daikin Industries,Ltd.",1
-EchoStar Corporation,SATS,"Strive, Inc.",1
-Danone,BN.PA,Danone S.A.,1
-DaimlerChrysler Corporation,MBG.DE,Mercedes-Benz Group AG,1
-Linvatec,CNMD,CONMED Corporation,1
-Lockheed Martin Corporation,LMT,Lockheed Martin Corporation,1
-Lilly,LLY,Eli Lilly and Company,1
-Electrolux,ELUX-B.ST,AB Electrolux (publ),1
-Clorox Company,CLX,The Clorox Company,1
-First Solar,FSLR,"First Solar, Inc.",1
-STMicroelectronics N.V.,STM,STMicroelectronics N.V.,1
-"Owens-Illinois, Inc.",OI,"O-I Glass, Inc.",1
-"DaVita Healthcare Partners, Inc.",DVA,DaVita Inc.,1
-DNOW,DNOW,DNOW Inc.,1
-Paccar,PCAR,PACCAR Inc,1
-"OneWater Marine, Inc.",ONEW,OneWater Marine Inc.,1
-Novartis Pharma AG,NVS,Novartis AG,1
-Nutanix,NTNX,"Nutanix, Inc.",1
-Office Depot,ODP,,1
-Panasonic,6752.T,Panasonic Holdings Corporation,1
+HP,HPQ,HP Inc.,1
+GameStop,GME,GameStop Corp.,1
+Henry Schein.,HSIC,"Henry Schein, Inc.",1
+"Henry Schein, Inc",HSIC,"Henry Schein, Inc.",1
+"Home Depot Waterworks Supply, Inc.",HD,"The Home Depot, Inc.",1
+Boston Scientific,BSX,Boston Scientific Corporation,1
+Bombardier,BBD-B.TO,Bombardier Inc.,1
+AutoZone,AZO,"AutoZone, Inc.",1
+Banco Popular,BPOP,"Popular, Inc.",1
+Autoliv,ALV,"Autoliv, Inc.",1
+Alcoa Inc.,HWM,Howmet Aerospace Inc.,1
+CVS Caremark Corporation,CVS,CVS Health Corporation,1
+Chevron,CVX,Chevron Corporation,1
+Cisco,CSCO,"Cisco Systems, Inc.",1
 Cingular Wireless LLC,T,AT&T Inc.,1
 Chrysler,STLA,Stellantis N.V.,1
-"Cisco Systems, Inc.",CSCO,"Cisco Systems, Inc.",1
-Cisco,CSCO,"Cisco Systems, Inc.",1
-Qualcomm,QCOM,QUALCOMM Incorporated,1
-Raytheon Technologies,RTX,RTX Corporation,1
-SBC Communications Inc.,T,AT&T Inc.,1
-Roche,ROG.SW,,1
-"Coca-Cola Consolidated, Inc.",COKE,"Coca-Cola Consolidated, Inc.",1
+AstraZeneca,AZN,AstraZeneca PLC,1
+Ameresco,AMRC,"Ameresco, Inc.",1
+GSK. GSK,GSK,GSK plc,1
+Gamestop,GME,GameStop Corp.,1
+GlaxoSmithKline,GSK,GSK plc,1
+GSK,GSK,GSK plc,1
+Electrolux,ELUX-B.ST,AB Electrolux (publ),1
+"DaVita, Inc.",DVA,DaVita Inc.,1
+Daimler Chrysler,MBG.DE,Mercedes-Benz Group AG,1
+Daikin Industries Ltd.,6367.T,"Daikin Industries,Ltd.",1
+Danone,BN.PA,Danone S.A.,1
+DaimlerChrysler Corporation,MBG.DE,Mercedes-Benz Group AG,1
+"DaVita Healthcare Partners, Inc.",DVA,DaVita Inc.,1
+First Solar,FSLR,"First Solar, Inc.",1
+GE Transportation,GE,GE Aerospace,1
+Ford Motor Company,F,Ford Motor Company,1
+Clorox Company,CLX,The Clorox Company,1
 Coca-Cola Company,KO,The Coca-Cola Company,1
-"SBC Communications, Inc.",T,AT&T Inc.,1
-Southern Company,SO,The Southern Company,1
-Supermicro Computer Inc.,SMCI,"Super Micro Computer, Inc.",1
+"Coca-Cola Consolidated, Inc.",COKE,"Coca-Cola Consolidated, Inc.",1
+"Cisco Systems, Inc.",CSCO,"Cisco Systems, Inc.",1
+DNOW,DNOW,DNOW Inc.,1
+Intuitive Surgical SARL,ISRG,"Intuitive Surgical, Inc.",1
+Hon Hai,2317.TW,"Hon Hai Precision Industry Co., Ltd.",1
+Paccar,PCAR,PACCAR Inc,1
+PepsiCo Inc.,PEP,"PepsiCo, Inc.",1
+Nutanix,NTNX,"Nutanix, Inc.",1
+Office Depot,ODP,,1
+"OneWater Marine, Inc.",ONEW,OneWater Marine Inc.,1
+Panasonic,6752.T,Panasonic Holdings Corporation,1
+Novartis Pharma AG,NVS,Novartis AG,1
+Micron Technology Inc.,MU,"Micron Technology, Inc.",1
+"Medtronic, Inc.",MDT,Medtronic plc,1
+Medtronic Xomed,MDT,Medtronic plc,1
+Motorola Inc.,MSI,"Motorola Solutions, Inc.",1
+"Motion Industries, Inc.",GPC,Genuine Parts Company,1
+Microsoft Corporation,MSFT,Microsoft Corporation,1
+"Owens-Illinois, Inc.",OI,"O-I Glass, Inc.",1
+"Micron Technology, Inc.",MU,"Micron Technology, Inc.",1
+Linvatec,CNMD,CONMED Corporation,1
+Konami,9766.T,Konami Group Corporation,1
+Kongsberg,KOG.OL,Kongsberg Gruppen ASA,1
+KLA Tencor Corporation,KLAC,KLA Corporation,1
+"J.B. Hunt Transportation Services, Inc.",JBHT,"J.B. Hunt Transport Services, Inc.",1
+Kimberly-Clark,KMB,Kimberly-Clark Corporation,1
+KPN Telecom B.V.,KPN.AS,Koninklijke KPN N.V.,1
+Kroger,KR,The Kroger Co.,1
+Limited Brands,BBWI,"Bath & Body Works, Inc.",1
+Lilly,LLY,Eli Lilly and Company,1
+Lenovo,0992.HK,Lenovo Group Limited,1
+"Lamb Weston Holdings, Inc.",LW,"Lamb Weston Holdings, Inc.",1
+McKesson Medical Surgical,MCK,McKesson Corporation,1
+Lockheed Martin Corporation,LMT,Lockheed Martin Corporation,1
+NetApp,NTAP,"NetApp, Inc.",1
+Perrigo,PRGO,Perrigo Company plc,1
 "Sumitomo Chemical Company, Ltd.",4005.T,"Sumitomo Chemical Company, Limited",1
-Chevron,CVX,Chevron Corporation,1
-Philips Medical Systems Nederland B.V.,PHG,Koninklijke Philips N.V.,1
-CVS Caremark Corporation,CVS,CVS Health Corporation,1
-Sysco Corporation,SYY,Sysco Corporation,1
+Speedway LLC,MPC,Marathon Petroleum Corporation,1
+Southern Company,SO,The Southern Company,1
 Samsung Electonics,005930.KS,"Samsung Electronics Co., Ltd.",1
 Samsung Electronics Inc.,005930.KS,"Samsung Electronics Co., Ltd.",1
-Schlumberger Ltd.,SLB,SLB N.V.,1
 Schein,HSIC,"Henry Schein, Inc.",1
-Speedway LLC,MPC,Marathon Petroleum Corporation,1
-Boston Scientific,BSX,Boston Scientific Corporation,1
-Banco Popular,BPOP,"Popular, Inc.",1
-Bombardier,BBD-B.TO,Bombardier Inc.,1
-"Walmart Stores, Inc.",WMT,Walmart Inc.,1
-WalMart,WMT,Walmart Inc.,1
-"Wal-Mart, Inc.",WMT,Walmart Inc.,1
-Wal-mart,WMT,Walmart Inc.,1
-Volkswagen AG,VOW3.DE,Volkswagen AG,1
+Schlumberger Ltd.,SLB,SLB N.V.,1
+Roche,ROG.SW,,1
+Raytheon Technologies,RTX,RTX Corporation,1
+Philips Medical Systems Nederland B.V.,PHG,Koninklijke Philips N.V.,1
+Qualcomm,QCOM,QUALCOMM Incorporated,1
+Philips Medical Systems,PHG,Koninklijke Philips N.V.,1
+"SBC Communications, Inc.",T,AT&T Inc.,1
+SBC Communications Inc.,T,AT&T Inc.,1
+STMicroelectronics N.V.,STM,STMicroelectronics N.V.,1
+Supermicro Computer Inc.,SMCI,"Super Micro Computer, Inc.",1
+VW,VOW3.DE,Volkswagen AG,1
+United Technologies,RTX,RTX Corporation,1
+"United Natural Foods, Inc.",UNFI,"United Natural Foods, Inc.",1
+UNFI,UNFI,"United Natural Foods, Inc.",1
+Sysco Corporation,SYY,Sysco Corporation,1
+T-Mobile,TMUS,"T-Mobile US, Inc.",1
+"Teva Pharmaceutical Industries, Inc.",TEVA,Teva Pharmaceutical Industries Limited,1
+Verizon Communications Inc.,VZ,Verizon Communications Inc.,1
 Wal Mart,WMT,Walmart Inc.,1
+"Verizon Communications, Inc.",VZ,Verizon Communications Inc.,1
+Volkswagen AG,VOW3.DE,Volkswagen AG,1
+WalMart,WMT,Walmart Inc.,1
+Wal-mart,WMT,Walmart Inc.,1
+"Wal-Mart, Inc.",WMT,Walmart Inc.,1
+"Walmart Stores, Inc.",WMT,Walmart Inc.,1

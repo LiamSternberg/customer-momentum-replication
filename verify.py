@@ -75,7 +75,14 @@ LINK_LIFE = 12        # months a disclosed link stays in use
 MIN_PRICE = 5.0       # supplier price at formation, as in the paper
 MIN_STOCKS = 15       # months with fewer sortable suppliers are skipped
 N_BINS = 5
-COMMON = (10, 11)     # CRSP share codes for ordinary common stock
+COMMON = (10, 11)     # CRSP share codes for ordinary common stock (suppliers)
+CUSTOMER_KINDS = (1, 3)   # first digit of the share code a customer may have:
+                          # 1 = ordinary shares, 3 = ADRs. Funds and ETFs (7) are refused.
+# Yahoo occasionally reports a price in the wrong units for one month, which
+# shows up as a return of several thousand percent. A monthly return above
+# +500% is treated as such an error and dropped. The printed sensitivity run
+# shows how many observations this removes and what a tighter or no cut does.
+YAHOO_MAX_RET = 5.0
 
 # ============================================================== customer map
 # CRSP ticker(s) -> customer names as they appear in links.csv (compared via
@@ -116,7 +123,6 @@ CUSTOMER_TICKERS = {
     "KNM": ["Konami"],
     "SHW": ["Sherwin-Williams"],
     "AVT": ["Avnet"],
-    "VOLVY": ["Volvo"],
     "MAS": ["Behr Process"],
     "SI": ["Siemens"],
     "EK KODK": ["Kodak", "Eastman Kodak"],
@@ -319,9 +325,19 @@ FOREIGN_CUSTOMERS = {
 # Yahoo symbol for a map key, where it is not simply the key's newest ticker.
 # None: Yahoo has nothing usable for that firm.
 YAHOO_SYMBOL = {
-    "BRK": "BRK-B", "KNM": "9766.T", "VOLVY": "VOLV-B.ST", "SI": "SIE.DE", "BAY": "BAYN.DE",
+    "BRK": "BRK-B", "KNM": "9766.T", "SI": "SIE.DE", "BAY": "BAYN.DE",
     "CHL": "0941.HK", "CHA": "0728.HK", "CHU": "0762.HK", "DA": "BN.PA", "DCX DAI": "MBG.DE",
     "IFX": "IFX.DE", "KPN": "KPN.AS", "QVCA QRTEA": None,
+    "SATS": None,     # Yahoo's SATS is now a different company (Strive, Inc.)
+}
+
+# Removed after reading the filing sentence behind every match used in the test
+# (data/results/customer_match_audit.csv). "Volvo" is not in the map at all: in
+# these filings it can mean AB Volvo (trucks) or Volvo Cars, a different firm.
+# (supplier name as EDGAR prints it, customer name) -> reason
+EXCLUDED_LINKS = {
+    ("NETLIST INC", "IBM"): "sales were to Kingston, which builds for IBM",
+    ("NETLIST INC", "Dell"): "sales were to contract manufacturers building for Dell",
 }
 
 SUFFIX_WORDS = {"inc", "corp", "corporation", "co", "company", "ltd", "llc", "lp", "plc", "the"}
@@ -384,16 +400,23 @@ class Matcher:
     def __init__(self, names, ciklink):
         self.by_ticker = {}
         for r in names.dropna(subset=["ticker"]).sort_values("permno").itertuples():
-            self.by_ticker.setdefault(r.ticker, []).append((r.namedt, r.nameendt, r.permno, r.comnam))
+            self.by_ticker.setdefault(r.ticker, []).append(
+                (r.namedt, r.nameendt, r.permno, r.comnam, r.shrcd))
+        self.refused = set()
         self.by_cik = {}
         for r in ciklink.itertuples():
             self.by_cik.setdefault(r.cik, []).append((r.linkdt, r.linkenddt, r.permno))
 
-    def ticker(self, tickers, date):
-        """(permno, company name) of the first ticker in force on that date."""
+    def ticker(self, tickers, date, kinds=None):
+        """(permno, company name) of the first ticker in force on that date.
+        kinds: allowed first digits of the share code; others are refused and
+        remembered in self.refused."""
         for t in tickers:
-            for start, end, permno, comnam in self.by_ticker.get(t, []):
+            for start, end, permno, comnam, shrcd in self.by_ticker.get(t, []):
                 if start <= date <= end:
+                    if kinds and not (shrcd // 10 in kinds):
+                        self.refused.add((t, comnam))
+                        continue
                     return permno, comnam
         return None, None
 
@@ -419,11 +442,14 @@ def match_links(links, matcher, verbose=True, yahoo=False):
         sup.append(permno)
         how.append(via if permno is not None else "")
     cust, cust_name, mapped = [], [], []
-    for name, context, date, fd in zip(links["customer"], links["context"], links["date"], links["file_date"]):
+    for name, context, date, fd, sup_name in zip(links["customer"], links["context"], links["date"],
+                                                 links["file_date"], links["supplier_name"]):
         tickers = customer_tickers(name, context, fd)
+        if (sup_name.split("  (")[0], name) in EXCLUDED_LINKS:
+            tickers = []
         if yahoo:
             tickers = [t for t in [yahoo_symbol(tickers)] if t]
-        permno, comnam = matcher.ticker(tickers, date)
+        permno, comnam = matcher.ticker(tickers, date, kinds=CUSTOMER_KINDS)
         cust.append(permno)
         cust_name.append(comnam)
         mapped.append(" ".join(tickers))
@@ -443,6 +469,15 @@ def match_links(links, matcher, verbose=True, yahoo=False):
         print(f"  customer in the name map                {(links['cust_tickers'] != '').sum():6d}")
         print(f"  customer matched to {src:<5}               {links['cust'].notna().sum():6d}")
         print(f"  both                                    {links.dropna(subset=['sup', 'cust']).shape[0]:6d}")
+        if matcher.refused:
+            print("!! customer matches REFUSED because the security is not a share or ADR: "
+                  + ", ".join(f"{t} ({n})" for t, n in sorted(matcher.refused)))
+        by_ticker = links[links["sup_via"] == "ticker"]
+        if not yahoo and len(by_ticker):
+            what = ("NO CIK LINK DATA: every supplier is" if not matcher.by_cik
+                    else f"{by_ticker['supplier_cik'].nunique()} suppliers ({len(by_ticker)} rows) are")
+            print(f"!! {what} matched by TICKER ALONE (the ticker EDGAR shows today, checked"
+                  " against CRSP on the filing date). This is weaker than a CIK match.")
         miss = links[(links["cust_tickers"] != "") & links["cust"].isna()]
         if len(miss):
             top = miss.groupby("cust_tickers").size().sort_values(ascending=False).head(15)
@@ -521,7 +556,7 @@ def fetch(crsp_dir):
     try:
         msf = query(conn, """select permno, date, ret, prc, shrout from crsp.msf
                              where permno = any(%s) and date >= %s""", (permnos, CRSP_START))
-        delist = query(conn, """select permno, dlstdt, dlret from crsp.msedelist
+        delist = query(conn, """select permno, dlstdt, dlret, dlstcd from crsp.msedelist
                                 where permno = any(%s) and dlstdt >= %s""", (permnos, CRSP_START))
     except Exception as e:
         # Newer WRDS subscriptions only carry the CIZ-format file, where the
@@ -530,7 +565,7 @@ def fetch(crsp_dir):
         msf = query(conn, """select permno, mthcaldt as date, mthret as ret, mthprc as prc, shrout
                              from crsp.msf_v2
                              where permno = any(%s) and mthcaldt >= %s""", (permnos, CRSP_START))
-        delist = pd.DataFrame(columns=["permno", "dlstdt", "dlret"])
+        delist = pd.DataFrame(columns=["permno", "dlstdt", "dlret", "dlstcd"])
     msf.to_csv(crsp_path(crsp_dir, "msf"), index=False)
     delist.to_csv(crsp_path(crsp_dir, "delist"), index=False)
     conn.close()
@@ -553,11 +588,11 @@ def yahoo_chart(symbol):
             time.sleep(3)
             continue
         if r.status_code in (400, 404):     # unknown, or delisted: no data in the window
-            return [], ""
+            return [], ("", "")
         if r.ok:
             res = r.json()["chart"]["result"][0]
             if "timestamp" not in res:
-                return [], ""
+                return [], ("", "")
             months = pd.to_datetime(res["timestamp"], unit="s").to_period("M")
             close = res["indicators"]["quote"][0]["close"]
             adj = res["indicators"]["adjclose"][0]["adjclose"]
@@ -572,9 +607,10 @@ def yahoo_chart(symbol):
                 # the price people actually paid, which the $5 filter needs.
                 later = np.prod([ratio for when, ratio in splits if when > m])
                 rows.append((m, a, c * later))
-            return rows, res["meta"].get("longName") or res["meta"].get("shortName") or symbol
+            name = res["meta"].get("longName") or res["meta"].get("shortName") or symbol
+            return rows, (name, res["meta"].get("instrumentType", ""))
         time.sleep(5 * (attempt + 1))       # 429 or 5xx: back off
-    return None, ""
+    return None, ("", "")
 
 
 def fetch_yahoo(out_dir):
@@ -589,13 +625,17 @@ def fetch_yahoo(out_dir):
     with ThreadPoolExecutor(4) as pool:     # gentle: Yahoo publishes no limit
         results = list(pool.map(yahoo_chart, symbols))
     names, msf, failed = [], [], []
-    for permno, (symbol, (rows, longname)) in enumerate(zip(symbols, results), 1):
+    for permno, (symbol, (rows, (longname, kind))) in enumerate(zip(symbols, results), 1):
         if rows is None:
             failed.append(symbol)
             continue
         if not rows:
             continue
-        names.append((permno, "1990-01-01", "2099-12-31", symbol, longname, 11, 0))
+        if kind != "EQUITY":
+            print(f"!! {symbol} ({longname}) is a Yahoo '{kind}', not a share: it will be refused")
+        # Share code in CRSP's convention: 11 = ordinary share, 73 = fund/ETF.
+        names.append((permno, "1990-01-01", "2099-12-31", symbol, longname,
+                      11 if kind == "EQUITY" else 73, 0))
         df = pd.DataFrame(rows, columns=["m", "adj", "prc"]).drop_duplicates("m", keep="last").set_index("m")
         df = df.reindex(pd.period_range(df.index.min(), df.index.max(), freq="M"))  # a gap stays a gap
         df["ret"] = df["adj"].pct_change(fill_method=None)
@@ -606,7 +646,7 @@ def fetch_yahoo(out_dir):
     pd.DataFrame(names, columns=["permno", "namedt", "nameendt", "ticker", "comnam", "shrcd", "exchcd"]
                  ).to_csv(crsp_path(out_dir, "names"), index=False)
     pd.DataFrame(msf, columns=["permno", "date", "ret", "prc", "shrout"]).to_csv(crsp_path(out_dir, "msf"), index=False)
-    pd.DataFrame(columns=["permno", "dlstdt", "dlret"]).to_csv(crsp_path(out_dir, "delist"), index=False)
+    pd.DataFrame(columns=["permno", "dlstdt", "dlret", "dlstcd"]).to_csv(crsp_path(out_dir, "delist"), index=False)
     pd.DataFrame(columns=["cik", "permno", "linkdt", "linkenddt"]).to_csv(crsp_path(out_dir, "ciklink"), index=False)
     print(f"{len(names)} of {len(symbols)} symbols have data; saved to {os.path.abspath(out_dir)}")
     return 0
@@ -642,7 +682,20 @@ def load_returns(crsp_dir):
     msf["m"] = month_no(msf["date"])
     delist = pd.read_csv(crsp_path(crsp_dir, "delist"))
     delist["m"] = month_no(delist["dlstdt"])
-    delist = delist.dropna(subset=["dlret"]).drop_duplicates(["permno", "m"])
+    for c in ("dlret", "dlstcd"):
+        delist[c] = pd.to_numeric(delist.get(c), errors="coerce").astype(float)
+    delist = delist.drop_duplicates(["permno", "m"])
+    # A delisting with no delisting return is NOT quietly treated as a 0% return.
+    # Performance-related delistings (codes 500-599) get -30%, the standard
+    # correction from Shumway (1997); the rest (mostly mergers) are set to 0%.
+    # Either way it is announced.
+    missing = delist["dlret"].isna()
+    poor = missing & delist["dlstcd"].between(500, 599)
+    delist.loc[poor, "dlret"] = -0.30
+    delist.loc[missing & ~poor, "dlret"] = 0.0
+    if missing.any():
+        print(f"!! {int(missing.sum())} of {len(delist)} delistings have NO delisting return on CRSP: "
+              f"{int(poor.sum())} performance-related set to -30%, {int((missing & ~poor).sum())} others set to 0%")
     # Outer join: a stock can delist in a month with no ordinary return row.
     df = msf.merge(delist[["permno", "m", "dlret"]], on=["permno", "m"], how="outer")
     for c in ("ret", "dlret", "prc", "shrout"):     # an empty file loads as text
@@ -686,14 +739,22 @@ def french(name):
 # ============================================================== panel
 
 
-def build_panel(crsp_dir, yahoo=False):
+def build_panel(crsp_dir, yahoo=False, max_ret=YAHOO_MAX_RET, verbose=True):
     names, ciklink = load_names(crsp_dir)
-    links = match_links(read_links(), Matcher(names, ciklink), yahoo=yahoo)
+    links = match_links(read_links(), Matcher(names, ciklink), verbose=verbose, yahoo=yahoo)
     rets = load_returns(crsp_dir)
-    if yahoo:
-        rets.loc[rets["ret"].abs() >= 5, "ret"] = np.nan   # Yahoo glitches: >500% in a month
-    print(f"returns: {to_period([rets['m'].min()])[0]} to {to_period([rets['m'].max()])[0]}")
+    if yahoo and max_ret is not None:
+        bad = rets["ret"] > max_ret
+        if verbose:
+            print(f"!! {int(bad.sum())} of {int(rets['ret'].notna().sum())} monthly Yahoo returns exceed "
+                  f"+{max_ret:.0%} and are dropped as data errors")
+        rets.loc[bad, "ret"] = np.nan
+    if verbose:
+        print(f"returns: {to_period([rets['m'].min()])[0]} to {to_period([rets['m'].max()])[0]}")
 
+    used = links.dropna(subset=["sup", "cust"])
+    used[["supplier_name", "file_date", "customer", "cust_tickers", "cust_crsp_name", "pct", "context"]].to_csv(
+        os.path.join(RESULT_DIR, "links_used.csv"), index=False)
     audit = (links[links["cust_tickers"] != ""]
              .groupby(["customer", "cust_tickers", "cust_crsp_name"], dropna=False)
              .size().rename("rows").reset_index().sort_values("rows", ascending=False))
@@ -797,6 +858,37 @@ def report(label, port, n_stocks, factors, n_bins=N_BINS):
         print(f"{'':<16}" + "".join(f"{'(' + format(t, '.2f') + ')':>10}" for t in ts))
 
 
+def nw_lags(n):
+    """Newey-West (1994) rule of thumb for the number of lags."""
+    return int(np.floor(4 * (n / 100) ** (2 / 9)))
+
+
+def estimate(y, X=None):
+    """Mean of y (or its intercept on X) with three t-statistics: classical,
+    heteroskedasticity-robust, and Newey-West (robust to autocorrelation too)."""
+    d = pd.concat([y.rename("y"), X], axis=1).dropna() if X is not None else y.rename("y").dropna().to_frame()
+    exog = sm.add_constant(d.drop(columns="y")) if X is not None else np.ones((len(d), 1))
+    model = sm.OLS(d["y"].to_numpy(), np.asarray(exog))
+    lags = nw_lags(len(d))
+    return (model.fit().params[0], model.fit().tvalues[0], model.fit(cov_type="HC1").tvalues[0],
+            model.fit(cov_type="HAC", cov_kwds={"maxlags": lags}).tvalues[0], lags, len(d))
+
+
+def headline(name, ls, factors):
+    """High-Low: raw mean and factor alphas, each with plain and Newey-West t."""
+    f = factors.reindex(ls.index)
+    rows = [("raw return", None), ("CAPM alpha", ["Mkt-RF"]),
+            ("3-factor alpha", ["Mkt-RF", "SMB", "HML"]),
+            ("4-factor alpha", ["Mkt-RF", "SMB", "HML", "Mom"])]
+    print(f"\n=== Headline: High-Low, {name} quintiles")
+    print(f"{'':<16}{'% per month':>12}{'t (plain)':>11}{'t (robust)':>12}{'t (Newey-West)':>16}")
+    for label, facs in rows:
+        est, t, t_hc, t_nw, lags, n = estimate(ls, f[facs] if facs else None)
+        print(f"{label:<16}{100 * est:12.2f}{t:11.2f}{t_hc:12.2f}{t_nw:16.2f}")
+    print(f"{n} months; Newey-West with {lags} lags. The paper's 1.55% per month is an ABNORMAL return")
+    print("(factor-adjusted, value-weighted, 1980-2004): compare it with the alpha rows, not the raw row.")
+
+
 def t_test(label, ls):
     """One-sample Student's t-test of H0: mean monthly High-Low return = 0."""
     ls = ls.dropna()
@@ -818,8 +910,8 @@ def fama_macbeth(panel, min_price=MIN_PRICE):
     print(f"\n=== Fama-MacBeth: supplier return(t+1) on customer return(t) and own return(t)"
           f"   [{len(coefs)} monthly regressions]")
     for c in ["cust_ret", "own_ret_lag"]:
-        m, se = coefs[c].mean(), coefs[c].std(ddof=1) / np.sqrt(len(coefs))
-        print(f"  {c:<12} coefficient {m:7.3f}   t = {m / se:5.2f}")
+        m, t, _, t_nw, lags, _ = estimate(coefs[c].reset_index(drop=True))
+        print(f"  {c:<12} coefficient {m:7.3f}   t = {t:5.2f}   Newey-West t = {t_nw:5.2f} ({lags} lags)")
 
 
 def pooled(panel, min_price=MIN_PRICE):
@@ -871,8 +963,8 @@ def analyse(crsp_dir, yahoo):
         verdict = "significant but NEGATIVE: the opposite of the paper"
     else:
         verdict = "NOT significant at the 5% level: this sample does not confirm the paper"
-    print(f"  Primary test ({main_name} quintiles, fixed in advance): {verdict}.")
-    print("  Paper, 1980-2004, value-weighted: about 1.55% per month.")
+    print(f"  Raw High-Low, {main_name} quintiles: {verdict}.")
+    headline(main_name, main_port["LS"], factors)
 
     if not yahoo:
         report("Customer momentum, VALUE-weighted quintiles, supplier price >= $5", vw, n, factors)
@@ -891,6 +983,16 @@ def analyse(crsp_dir, yahoo):
 
     fama_macbeth(panel)
     pooled(panel)
+
+    if yahoo:
+        print("\n=== Sensitivity to the Yahoo data-error cut (equal-weighted quintile High-Low)")
+        for cut in (2.0, YAHOO_MAX_RET, None):
+            alt = build_panel(crsp_dir, yahoo, max_ret=cut, verbose=False)
+            ls = portfolios(alt, "ew")[0]["LS"].dropna()
+            est, t, _, t_nw, _, n_m = estimate(ls)
+            label = "no cut" if cut is None else f"drop returns > +{cut:.0%}"
+            print(f"  {label:<24} mean {100 * est:5.2f}% per month   t = {t:5.2f}   "
+                  f"Newey-West t = {t_nw:5.2f}   ({n_m} months)")
     return 0
 
 
@@ -905,7 +1007,15 @@ def main():
         return fetch(args.data_dir or CRSP_DIR)
     if args.command == "fetch-yahoo":
         return fetch_yahoo(args.data_dir or YAHOO_DIR)
-    source = args.source or ("crsp" if os.path.exists(crsp_path(CRSP_DIR, "msf")) else "yahoo")
+    source = args.source
+    if source is None:
+        source = "crsp" if os.path.exists(crsp_path(CRSP_DIR, "msf")) else "yahoo"
+        if source == "yahoo":
+            print("!" * 78)
+            print("!! NO CRSP DATA in", CRSP_DIR, "- FALLING BACK TO YAHOO FINANCE.")
+            print("!! Yahoo has only firms still listed today and no market caps, so this is a")
+            print("!! survivor-only, equal-weighted test. Pass --source yahoo to choose it on purpose.")
+            print("!" * 78)
     yahoo = source == "yahoo"
     return analyse(args.data_dir or (YAHOO_DIR if yahoo else CRSP_DIR), yahoo)
 
