@@ -13,5 +13,5 @@ data/factors/
 data/rejected.csv
 data/errors.log
 
-# licensed data: never commit
+# licensed data
 data/crsp/

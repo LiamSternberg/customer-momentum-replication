@@ -34,9 +34,9 @@ What the test does
   4. Student's t-test on the monthly High-Low return, factor alphas, and
      cross-sectional regressions.
 
-The primary test is fixed here, before looking at the CRSP data: value-weighted
-quintiles, High minus Low, two-sided t-test at the 5% level. Everything else is
-reported as robustness, not as a second chance.
+The primary test is value-weighted quintiles with CRSP data and equal-weighted
+quintiles with Yahoo data: High minus Low, two-sided t-test at the 5% level.
+Everything else is reported as robustness.
 
 Remaining departures from the paper: links are dated by 10-K filing date and
 used for 12 months from the filing month (the paper lags fiscal year-end by six
@@ -85,8 +85,8 @@ COMMON = (10, 11)     # CRSP share codes for ordinary common stock
 # listed parent. Private firms, government bodies, joint ventures, firms with no
 # US listing (BMW, Samsung, Airbus, SKF, ...), junk captures ("We", segments,
 # products) and anything too ambiguous to place are absent, so those links are
-# unused. data/results/customer_matches.csv shows the CRSP company name each
-# entry landed on: read it once to check the map.
+# unused. data/results/customer_matches.csv lists the company each name was
+# matched to.
 
 CUSTOMER_TICKERS = {
     "WMT": ["Wal-Mart", "Wal Mart", "Walmart", "Wal-Mart Stores", "Walmart Stores", "Sam's Club"],
@@ -461,7 +461,7 @@ def crsp_path(crsp_dir, name):
 def wrds_connect():
     import psycopg2
     user = os.environ.get("WRDS_USERNAME") or input("WRDS username: ").strip()
-    print("connecting to WRDS (approve the Duo push if your phone asks) ...")
+    print("connecting to WRDS (WRDS may send a Duo push to approve) ...")
     try:
         return psycopg2.connect(user=user, **WRDS)          # password from a pgpass file
     except psycopg2.OperationalError as e:

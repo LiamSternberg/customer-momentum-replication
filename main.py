@@ -45,7 +45,7 @@ except ImportError:
 
 # ============================================================== settings
 
-USER_AGENT = os.environ.get("SEC_USER_AGENT", "")   # set it in your shell, see top
+USER_AGENT = os.environ.get("SEC_USER_AGENT", "")   # contact string the SEC requires
 HEADERS = {"User-Agent": USER_AGENT}
 SEARCH_URL = "https://efts.sec.gov/LATEST/search-index"
 QUERY = '"accounted for" "of net sales"'
@@ -101,7 +101,7 @@ GOVERNMENT = re.compile(
 )
 
 # ============================================================== word lists
-# All compared in lowercase. See DECISIONS.md for why each one is here.
+# All compared in lowercase.
 
 # Stripped from the FRONT of a multi-word capture. Kept short on purpose: "First
 # Solar" and "One Kings Lane" are real companies, so "first" and "one" are not here.
