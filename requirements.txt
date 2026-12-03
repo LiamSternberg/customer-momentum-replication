@@ -1,0 +1,9 @@
+beautifulsoup4
+lxml
+pycountry
+requests
+numpy
+pandas
+scipy
+statsmodels
+psycopg2-binary   # only for the optional CRSP/WRDS route

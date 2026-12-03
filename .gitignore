@@ -1,0 +1,17 @@
+# environment and editor
+.venv/
+.idea/
+__pycache__/
+
+# caches the scripts rebuild: downloaded 10-K filings, per-year scrape
+# checkpoints, Yahoo Finance prices, Ken French factor files
+data/raw/
+data/parts/
+data/yahoo/
+data/prices/
+data/factors/
+data/rejected.csv
+data/errors.log
+
+# licensed data: never commit
+data/crsp/
